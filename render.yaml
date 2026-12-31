@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: ppsspp-adhoc-relay
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /healthz
+    envVars:
+      - key: PORT
+        value: "8080"
+      - key: RELAY_AUTH_MODE
+        value: "open"
+      - key: RELAY_MAX_CONNECTIONS
+        value: "512"
+      - key: RELAY_TIMEOUT
+        value: "60"
